@@ -25,11 +25,13 @@ requirements = [
 
 
 def get_extensions():
-    extensions_dir = os.path.join("fcos_core", "csrc")
+    this_dir = os.path.dirname(os.path.abspath(__file__))
+    extensions_dir_abs = os.path.join(this_dir, "fcos_core", "csrc")
+    extensions_dir_rel = os.path.join("fcos_core", "csrc")
 
-    main_file = glob.glob(os.path.join(extensions_dir, "*.cpp"))
-    source_cpu = glob.glob(os.path.join(extensions_dir, "cpu", "*.cpp"))
-    source_cuda = glob.glob(os.path.join(extensions_dir, "cuda", "*.cu"))
+    main_file = glob.glob(os.path.join(extensions_dir_rel, "*.cpp"))
+    source_cpu = glob.glob(os.path.join(extensions_dir_rel, "cpu", "*.cpp"))
+    source_cuda = glob.glob(os.path.join(extensions_dir_rel, "cuda", "*.cu"))
     sources = main_file + source_cpu
 
     extension = CppExtension
@@ -48,7 +50,7 @@ def get_extensions():
             "-D__CUDA_NO_HALF2_OPERATORS__",
         ]
 
-    include_dirs = [extensions_dir]
+    include_dirs = [extensions_dir_abs]
 
     ext_modules = [
         extension(
